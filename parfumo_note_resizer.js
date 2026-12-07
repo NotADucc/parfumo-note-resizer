@@ -1,10 +1,11 @@
+
 // ==UserScript==
 // @name         Parfumo – note size by intensity
 // @namespace    local.parfumo.resize
-// @version      1.5
+// @version      1.6
 
 // @description  Scales fragrance pyramid note images by their community intensity
-// @homepageURL	https://github.com/NotADucc/parfumo-note-resizer
+// @homepageURL https://github.com/NotADucc/parfumo-note-resizer
 // @updateURL    https://raw.githubusercontent.com/NotADucc/parfumo-note-resizer/main/parfumo_note_resizer.js
 // @downloadURL  https://raw.githubusercontent.com/NotADucc/parfumo-note-resizer/main/parfumo_note_resizer.js
 // @author       https://github.com/notaducc
@@ -37,10 +38,11 @@
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+  // Extract only the note ID, e.g. "04"
   const noteKey = img =>
-    img.src.split('/notes_png/')[1].split('?')[0];
+    img.src.split('/notes_png/')[1].split('/')[0];
 
-  // intensity is per fragrance, so the cache key includes the page
+  // Intensity is per fragrance and note ID
   const cacheKey = img => `${PAGE_ID}|${noteKey(img)}`;
 
   const getNotes = () =>
